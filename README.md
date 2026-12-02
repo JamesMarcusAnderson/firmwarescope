@@ -1,12 +1,58 @@
-# FirmwareScope — Sales Page
+# FirmwareScope
 
-Renamed from fwtool on 2026-11-24.
+Firmware security analysis CLI. Format detection, ELF sections, CVE lookup, SBOM (CycloneDX/SPDX), HTML reports. v1.0.0.
 
-Standalone static sales page for the FirmwareScope v1 product.
-**This is a fully separate page. Nothing here goes on bareboard.org** — that
-site is free education only and must never carry paid offers.
+FirmwareScope is the tool. Its source lives in [firmware-security-toolkit](https://github.com/JamesMarcusAnderson/firmware-security-toolkit). This repository is the product site and downloads mirror.
 
-## Files
+## What it does
+
+- Format detection — identifies firmware image formats
+- ELF section analysis — sections, strings, and vulnerability-pattern flagging
+- CVE lookup — matches found components against known CVEs
+- SBOM generation — CycloneDX / SPDX output
+- HTML reports — a readable report for each scan
+
+## Install / download
+
+Download the v1.0.0 release assets from [firmware-security-toolkit v1.0.0](https://github.com/JamesMarcusAnderson/firmware-security-toolkit/releases/tag/v1.0.0):
+
+- `firmwarescope-1.0.0-linux-x86_64`
+- `firmwarescope-1.0.0-macos-arm64`
+- `firmwarescope-1.0.0-windows-x86_64.exe`
+
+## Quickstart
+
+## Quickstart
+
+```console
+firmwarescope firmware.bin --all --html report.html --sbom-cyclonedx sbom.cyclonedx.json --sbom-spdx sbom.spdx.json
+```
+
+`firmwarescope --help` lists every flag.
+
+## What it finds
+
+Point FirmwareScope at a firmware image and it reports the format, the ELF sections and strings it can read, the components it can fingerprint, the CVEs matching those components, and a CycloneDX/SPDX SBOM — plus an HTML report of the same findings.
+
+Measured example: an OpenWrt 23.05.5 scan found 23 CVEs (3 critical, 6 high, 13 medium, 1 low), with 2 components fingerprinted, in 8.44 s core scan time (8.81 s full).
+
+## Honest limits
+
+- v1 works from strings and banners only — no filesystem extraction.
+- A CVE match means the component version is an affected version. It is not proof of a reachable exploitation path.
+- Findings depend on what the binary exposes. A component FirmwareScope cannot fingerprint is reported as unfingerprinted, not as safe.
+
+## Source
+
+The tool's source code, tests, and full documentation live in [firmware-security-toolkit](https://github.com/JamesMarcusAnderson/firmware-security-toolkit).
+
+## Sales site
+
+FirmwareScope verification services and the product site: https://autistaudit.com
+
+## Files in this repository
+
+This repository is the product site and downloads mirror.
 
 | File | What it is |
 |---|---|
@@ -17,76 +63,3 @@ site is free education only and must never carry paid offers.
 | `firmwarescope-1.0.0-linux-x86_64.zip` | Linux product bundle. |
 | `sample-report.html` | Sample scan report. |
 | `README.md` | This file. |
-
-No build step, no server code. Plain HTML + CSS plus one small shared
-script (`shared.js`) that writes the header and footer both pages use.
-
-## Values to wire — status (updated by the coordinator 2026-11-24)
-
-Wired already (from `product/PACKAGING-REPORT.md`, verified by the coordinator):
-
-| Value | Replaced with |
-|---|---|
-| `PRODUCT_VERSION` | `1.0.0` (all 5 places) |
-| `DOWNLOAD_FILENAME` | `firmwarescope-1.0.0-linux-x86_64.zip` |
-| `DOWNLOAD_URL` | `download.html` links the Linux zip on this site plus the macOS and Windows release assets |
-| `SAMPLE_REPORT_URL` | `index.html` links `sample-report.html`, which is live |
-
-Still open — wire before publishing:
-
-| Value | Where | What replaces it |
-|---|---|---|
-| `STRIPE_PAYMENT_LINK_URL` | `index.html` (2 Buy buttons) | The live Stripe Payment Link URL, created inside James's own Stripe account (see below). Only James can create it. |
-
-Until the Stripe Payment Link is wired, the Buy buttons in
-`index.html` stay disabled — a buyer must never be able to click a
-dead checkout link.
-
-**Platforms:** the pages list all three platforms — Linux, Windows,
-and macOS — and the v1.0.0 release ships a binary for each.
-
-## Published site
-
-The site is live at https://jamesmarcusanderson.github.io/firmwarescope/
-via GitHub Pages (Deploy from a branch, `main`, `/ (root)`).
-The download page is `.../firmwarescope/download.html` — that is the URL to
-paste into Stripe as the after-payment redirect.
-
-## What James must do himself (payment setup)
-
-Only James can set up the payment side — it needs his SSN, his photo ID,
-and his bank account. Nobody else can do it for him.
-
-The steps below cover the full checklist — 10 steps, about 45–60
-minutes of his time plus verification waiting.
-
-The steps are: create a Stripe account as Individual / Sole
-Proprietor → turn on two-factor authentication → activate the account with
-his identity and bank details → upload photo ID if Stripe asks → create the
-product and a Payment Link priced at **$129** → in the link's after-payment
-settings, choose **redirect to a URL** and paste the download-page address
-(`https://jamesmarcusanderson.github.io/firmwarescope/download.html`) → test in Stripe test mode → switch the link to live and
-hand the live Payment Link URL to the crew to put on the sales page.
-
-Notes worth knowing:
-
-- Stripe keeps 2.9% + $0.30 per sale. On a $129 sale James keeps $124.96.
-- First payout typically lands 7–14 days after the first sale; after that,
-  about 2 business days per sale, automatically, with no minimum amount.
-- Stripe does not host or deliver files — that is why the download page
-  exists and why the Payment Link must redirect to it.
-- With Stripe, James is the seller of record, so sales tax is his
-  responsibility.
-- Lemon Squeezy is closed to new sellers and Gumroad is the slower,
-  more expensive fallback — Stripe Payment Links is the recommendation.
-
-## Honesty rules for this page (do not break them)
-
-- Every claim on the page is true of the scoped v1 product.
-- No invented testimonials, sales numbers, reviews, customers, or revenue.
-- No fake urgency, no "limited time", no invented discounts.
-- The page states plainly what v1 does NOT do: no filesystem extraction
-  yet, SBOM is component-fingerprint based, no emulation/dynamic analysis.
-- If the packaging worker's final v1 differs from the scoped list (fewer
-  features, different platforms), the page must be edited to match before
-  publishing — never publish claims the product does not meet.
