@@ -1,0 +1,9 @@
+# Touchstone allowlist: interface names the code must speak, with reasons.
+# One entry per line: the name, then the reason it must stay. Entries
+# without a reason are ignored.
+linux Linux is one of the operating systems the release binaries are built for; the download page names the target platforms.
+windows Windows is one of the operating systems the release binaries are built for; the download page names the target platforms.
+macos macOS is one of the operating systems the release binaries are built for; the download page names the target platforms.
+apple Apple Silicon is the literal name of the hardware platform the macOS binary targets, and -apple-system is the literal CSS system-font keyword the stylesheet must use verbatim.
+python Python is the language the Windows and macOS binaries free the user from installing; the page states that requirement factually.
+github GitHub is the host that serves the release downloads; the download links point at github.com URLs.
