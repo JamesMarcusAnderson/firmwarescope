@@ -22,8 +22,6 @@ Download the v1.0.0 release assets from [firmware-security-toolkit v1.0.0](https
 
 ## Quickstart
 
-## Quickstart
-
 ```console
 firmwarescope firmware.bin --all --html report.html --sbom-cyclonedx sbom.cyclonedx.json --sbom-spdx sbom.spdx.json
 ```
