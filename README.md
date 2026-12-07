@@ -32,7 +32,7 @@ firmwarescope firmware.bin --all --html report.html --sbom-cyclonedx sbom.cyclon
 
 Point FirmwareScope at a firmware image and it reports the format, the ELF sections and strings it can read, the components it can fingerprint, the CVEs matching those components, and a CycloneDX/SPDX SBOM — plus an HTML report of the same findings.
 
-Measured example: an OpenWrt 23.05.5 scan found 23 CVEs (3 critical, 6 high, 13 medium, 1 low), with 2 components fingerprinted, in 8.44 s core scan time (8.81 s full).
+Measured example: an OpenWrt 23.05.5 scan found 23 CVEs (3 critical, 6 high, 13 medium, 1 low), with 2 components fingerprinted.
 
 ## Honest limits
 
